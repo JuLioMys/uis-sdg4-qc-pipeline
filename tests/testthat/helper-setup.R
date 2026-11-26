@@ -1,0 +1,6 @@
+root <- normalizePath(file.path(testthat::test_path(), "..", ".."))
+options(qc.root = root)
+suppressPackageStartupMessages({ library(openxlsx2); library(readxl); library(dplyr) })
+for (f in list.files(file.path(root, "R"), pattern = "\\.R$", full.names = TRUE)) source(f)
+sub_path <- function(f) file.path(root, "data", "raw", "submissions", f)
+rules_path <- file.path(root, "data", "validation", "rules.csv")

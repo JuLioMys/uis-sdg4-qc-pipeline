@@ -1,0 +1,34 @@
+file,country,subject,rule_id,severity,sheet,cell,ref,message
+ARA_reading_2027.xlsx,Republic of Arandia (fictional),Reading,C03,error,Criterion 1,E5,1.2a (R),Essential requirement marked Not Met
+ARA_reading_2027.xlsx,Republic of Arandia (fictional),Reading,C01,error,Criterion 2,E10,2.7,"Status must be Met, Not Met, Not Applicable or blank"
+ARA_reading_2027.xlsx,Republic of Arandia (fictional),Reading,C02,error,Criterion 4,E7,4.4,Essential requirement has no status
+ARA_reading_2027.xlsx,Republic of Arandia (fictional),Reading,T01,error,Threshold checks,E6,5.4,Reported statistic is below the essential UIS threshold
+ARA_reading_2027.xlsx,Republic of Arandia (fictional),Reading,C06,warning,Criterion 4,F14,4.11,Status is Met but no supporting document is cited
+ARA_reading_2027.xlsx,Republic of Arandia (fictional),Reading,C05,warning,Criterion 7,E7,7.3,Description says N/A or Not applicable but status is Met
+ARA_reading_2027.xlsx,Republic of Arandia (fictional),Reading,C06,warning,Criterion 7,F9,7.5,Status is Met but no supporting document is cited
+ARA_reading_2027.xlsx,Republic of Arandia (fictional),Reading,C07,warning,Criterion 7,F4,7.1,Cited document is not listed in the Evidence sheet
+BOR_mathematics_2027.xlsx,Borealia (fictional),Mathematics,O02,error,Overview,B9,Administration year,Administration year is not a valid year (2000-2030)
+BOR_mathematics_2027.xlsx,Borealia (fictional),Mathematics,S01,error,Score-point check,C7,1.2a (M),Criterion 1 score-point minimum not reached
+BOR_mathematics_2027.xlsx,Borealia (fictional),Mathematics,C08,warning,Criterion 1,C6,1.3a (M),Template example text has not been replaced
+BOR_mathematics_2027.xlsx,Borealia (fictional),Mathematics,C07,warning,Criterion 2,F9,2.6,Cited document is not listed in the Evidence sheet
+BOR_mathematics_2027.xlsx,Borealia (fictional),Mathematics,C06,warning,Criterion 4,F14,4.11,Status is Met but no supporting document is cited
+BOR_mathematics_2027.xlsx,Borealia (fictional),Mathematics,C05,warning,Criterion 7,E7,7.3,Description says N/A or Not applicable but status is Met
+BOR_mathematics_2027.xlsx,Borealia (fictional),Mathematics,C06,warning,Criterion 7,F9,7.5,Status is Met but no supporting document is cited
+BOR_mathematics_2027.xlsx,Borealia (fictional),Mathematics,C07,warning,Criterion 7,F4,7.1,Cited document is not listed in the Evidence sheet
+BOR_mathematics_2027.xlsx,Borealia (fictional),Mathematics,T02,warning,Threshold checks,E13,5.3,Reported statistic is outside the recommended range (justification needed)
+CVD_reading_2027.xlsx,Costaverde (fictional),Reading,O01,error,Overview,B10,Named contact,Required Overview field is empty
+CVD_reading_2027.xlsx,Costaverde (fictional),Reading,T01,error,Threshold checks,E9,6.8 (PCM),Reported statistic is below the essential UIS threshold
+CVD_reading_2027.xlsx,Costaverde (fictional),Reading,C04,warning,Criterion 3,C4,3.1 (P),Status given but the description is empty
+CVD_reading_2027.xlsx,Costaverde (fictional),Reading,C06,warning,Criterion 4,F14,4.11,Status is Met but no supporting document is cited
+CVD_reading_2027.xlsx,Costaverde (fictional),Reading,C05,warning,Criterion 7,E7,7.3,Description says N/A or Not applicable but status is Met
+CVD_reading_2027.xlsx,Costaverde (fictional),Reading,C06,warning,Criterion 7,F9,7.5,Status is Met but no supporting document is cited
+CVD_reading_2027.xlsx,Costaverde (fictional),Reading,C07,warning,Criterion 7,F4,7.1,Cited document is not listed in the Evidence sheet
+GHA_mathematics_2024.xlsx,Republic of Ghana,Mathematics,C06,warning,Criterion 4,F14,4.11,Status is Met but no supporting document is cited
+GHA_mathematics_2024.xlsx,Republic of Ghana,Mathematics,C05,warning,Criterion 7,E7,7.3,Description says N/A or Not applicable but status is Met
+GHA_mathematics_2024.xlsx,Republic of Ghana,Mathematics,C06,warning,Criterion 7,F9,7.5,Status is Met but no supporting document is cited
+GHA_mathematics_2024.xlsx,Republic of Ghana,Mathematics,C07,warning,Criterion 7,F4,7.1,Cited document is not listed in the Evidence sheet
+GHA_mathematics_2024.xlsx,Republic of Ghana,Mathematics,T02,warning,Threshold checks,E13,5.3,Reported statistic is outside the recommended range (justification needed)
+GHA_reading_2024.xlsx,Republic of Ghana,Reading,C06,warning,Criterion 4,F14,4.11,Status is Met but no supporting document is cited
+GHA_reading_2024.xlsx,Republic of Ghana,Reading,C05,warning,Criterion 7,E7,7.3,Description says N/A or Not applicable but status is Met
+GHA_reading_2024.xlsx,Republic of Ghana,Reading,C06,warning,Criterion 7,F9,7.5,Status is Met but no supporting document is cited
+GHA_reading_2024.xlsx,Republic of Ghana,Reading,C07,warning,Criterion 7,F4,7.1,Cited document is not listed in the Evidence sheet
