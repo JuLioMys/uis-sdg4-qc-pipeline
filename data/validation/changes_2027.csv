@@ -1,0 +1,5 @@
+action,sheet,dims,value,reason
+set_value,Instructions,A2,"Editable Excel version of the UIS evidence templates - template version 2027.1",Version stamp for the 2027 survey cycle
+set_value,Overview,A11,Date of submission to UIS (DD/MM/YYYY),Clarify the expected date format
+set_year_range,Overview,B9,2015-2027,Accept administration years up to the new survey year
+add_prev_cycle,Threshold checks,,,"New data-entry column for the previous cycle, with a change formula"

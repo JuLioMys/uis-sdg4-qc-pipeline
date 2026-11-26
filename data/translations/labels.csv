@@ -1,0 +1,18 @@
+key,sheet,dims,en,fr,es,pt,ru
+hdr_ref,Criterion *,A3,Criteria reference,Référence du critère,Referencia del criterio,Referência do critério,Номер критерия
+hdr_req,Criterion *,B3,Requirement,Exigence,Requisito,Requisito,Требование
+hdr_desc,Criterion *,C3,Description of how requirement has been met / justification for not meeting requirement,Description de la manière dont l'exigence a été satisfaite / justification si elle ne l'est pas,Descripción de cómo se ha cumplido el requisito / justificación si no se cumple,Descrição de como o requisito foi cumprido / justificativa caso não seja cumprido,"Описание того, как выполнено требование / обоснование невыполнения"
+hdr_ess,Criterion *,D3,Essential / Recommended,Essentiel / Recommandé,Esencial / Recomendado,Essencial / Recomendado,Обязательное / Рекомендуемое
+hdr_met,Criterion *,E3,Met / Not Met / Not Applicable,Satisfait / Non satisfait / Sans objet,Cumplido / No cumplido / No aplica,Cumprido / Não cumprido / Não se aplica,Выполнено / Не выполнено / Не применимо
+hdr_doc,Criterion *,F3,Document containing further detail,Document contenant plus de détails,Documento con más detalles,Documento com mais detalhes,Документ с дополнительной информацией
+hdr_page,Criterion *,G3,Page / Section number,Page / section,Página / sección,Página / seção,Страница / раздел
+hdr_flag,Criterion *,H3,Consistency flag,Alerte de cohérence,Alerta de coherencia,Alerta de consistência,Флаг согласованности
+ov_country,Overview,A3,Country,Pays,País,País,Страна
+ov_org,Overview,A4,Reporting organisation,Organisation déclarante,Organización informante,Organização responsável pelo relatório,Отчитывающаяся организация
+ov_mpl,Overview,A5,MPL level,Niveau MPL,Nivel MPL,Nível MPL,Уровень MPL
+ov_subject,Overview,A6,Subject,Matière,Materia,Disciplina,Предмет
+ov_name,Overview,A7,Assessment name,Nom de l'évaluation,Nombre de la evaluación,Nome da avaliação,Название оценки
+ov_grade,Overview,A8,Year group / grade / standard,Année / classe / niveau,Año / grado / nivel,Ano / série / nível,Класс / год обучения
+ov_year,Overview,A9,Administration year,Année d'administration,Año de aplicación,Ano de aplicação,Год проведения
+ov_contact,Overview,A10,Named contact,Personne de contact,Persona de contacto,Pessoa de contato,Контактное лицо
+ov_date,Overview,A11,Date of submission to UIS (DD/MM/YYYY),Date de soumission à l'ISU (JJ/MM/AAAA),Fecha de envío al IEU (DD/MM/AAAA),Data de envio ao IEU (DD/MM/AAAA),Дата представления в ИСЮ (ДД.ММ.ГГГГ)
