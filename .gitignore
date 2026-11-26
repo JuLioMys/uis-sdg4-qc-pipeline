@@ -1,4 +1,14 @@
-.Rproj.user
+# R / RStudio
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+renv/library/
+renv/staging/
+
+# Excel lock files and temporary files
+~$*.xlsx
+*.tmp
+
+# Intermediate objects (re-created by run_all.R)
+data/processed/submissions.rds
