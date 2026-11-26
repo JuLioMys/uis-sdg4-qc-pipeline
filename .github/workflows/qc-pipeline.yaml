@@ -3,7 +3,7 @@ name: qc-pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
 
 jobs:
@@ -18,21 +18,8 @@ jobs:
 
       - uses: r-lib/actions/setup-pandoc@v2
 
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          packages: |
-            any::openxlsx2
-            any::readxl
-            any::dplyr
-            any::purrr
-            any::readr
-            any::tidyr
-            any::tibble
-            any::ggplot2
-            any::rmarkdown
-            any::knitr
-            any::testthat
-            any::withr
+      # Installs exactly the package versions recorded in renv.lock
+      - uses: r-lib/actions/setup-renv@v2
 
       - name: Run tests
         run: Rscript tests/testthat.R
