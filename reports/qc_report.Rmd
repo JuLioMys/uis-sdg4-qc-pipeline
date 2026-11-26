@@ -1,0 +1,107 @@
+---
+title: "SDG 4.1.1a evidence templates: automated QC report"
+subtitle: "Portfolio project: template automation, validation and consolidation in R"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(dplyr)
+library(readr)
+library(ggplot2)
+qc_log <- read_csv("outputs/qc_log_all.csv", col_types = cols(.default = "c"))
+summary <- read_csv("data/processed/consolidated/summary_by_criterion.csv", show_col_types = FALSE)
+stats <- read_csv("data/processed/consolidated/reported_statistics.csv", show_col_types = FALSE)
+rules <- read_csv("data/validation/rules.csv", show_col_types = FALSE)
+subs <- readRDS("data/processed/submissions.rds")
+```
+
+## What this report shows
+
+This report is produced automatically by `run_all.R`. The pipeline updates the
+UIS SDG 4.1.1a evidence templates for a new cycle, produces language versions
+and pre-filled copies, then reads every country submission, applies
+`r nrow(rules)` validation rules and consolidates the results.
+
+**Data.** Two submissions are the completed Ghana templates for the 2024
+National Standardised Test (reading and mathematics, named contacts removed).
+Three are **fictional** countries derived from them, with errors seeded on
+purpose to show what the checks catch.
+
+## Submissions processed
+
+```{r}
+tibble(
+  File = names(subs),
+  Country = vapply(subs, function(s) s$meta$country, ""),
+  Subject = vapply(subs, function(s) s$meta$subject, ""),
+  Requirements = vapply(subs, function(s) nrow(s$criteria), 1L)
+) |>
+  left_join(count(qc_log, file, severity) |> tidyr::pivot_wider(names_from = severity, values_from = n, values_fill = 0),
+            by = c(File = "file")) |>
+  knitr::kable()
+```
+
+## Issues found, by rule
+
+```{r, fig.height = 4, fig.width = 8}
+qc_log |>
+  count(rule_id, severity) |>
+  left_join(select(rules, rule_id, description), by = "rule_id") |>
+  mutate(label = paste0(rule_id, ": ", description)) |>
+  ggplot(aes(n, reorder(label, n), fill = severity)) +
+  geom_col() +
+  scale_x_continuous(breaks = function(l) seq(0, ceiling(l[2]), by = 2)) +
+  scale_fill_manual(values = c(error = "#C0392B", warning = "#E1A100")) +
+  labs(x = "Number of issues (all submissions)", y = NULL, fill = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top")
+dir.create("outputs/figures", showWarnings = FALSE, recursive = TRUE)
+ggsave("outputs/figures/issues_by_rule.png", width = 8, height = 4, dpi = 150, bg = "white")
+```
+
+## Essential requirements by criterion
+
+```{r}
+summary |>
+  group_by(country, subject) |>
+  summarise(`Essential` = sum(n_essential), `Met` = sum(n_essential_met),
+            `Not met` = sum(n_essential_not_met), `Not applicable` = sum(n_essential_na),
+            `Blank` = sum(n_essential_blank), .groups = "drop") |>
+  knitr::kable()
+```
+
+## Reported statistics against UIS thresholds
+
+```{r}
+stats |>
+  filter(ref %in% c("5.4", "6.5 (PCM)", "6.7 (PCM)", "6.8 (PCM)", "5.3")) |>
+  mutate(rule = paste(op, threshold)) |>
+  select(country, subject, ref, rule, value) |>
+  tidyr::pivot_wider(names_from = ref, values_from = value, id_cols = c(country, subject)) |>
+  knitr::kable(digits = 3)
+```
+
+## QC log by submission
+
+Each issue points to the sheet and cell to fix. The same list is written to
+`outputs/qc_logs/`, and an annotated copy of each submission, with the flagged
+cells coloured and commented, is written to `outputs/annotated/`.
+
+```{r, results = "asis"}
+for (f in unique(qc_log$file)) {
+  cat("\n\n### ", f, "\n\n")
+  print(knitr::kable(qc_log |> filter(file == f) |> select(severity, rule_id, sheet, cell, ref, message)))
+}
+```
+
+## Validation rules
+
+```{r}
+rules |> select(rule_id, table, severity, description) |> knitr::kable()
+```
