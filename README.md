@@ -81,19 +81,31 @@ All errors seeded in the fictional submissions are caught (see `tests/testthat/t
 ## How to run
 
 1. Open `uis-sdg4-qc-pipeline.Rproj` in RStudio.
-2. Install the packages once: `source("scripts/00_install_packages.R")`.
+2. Restore the exact package versions once: `renv::restore()` (renv activates itself when the project opens; see [Reproducibility](#reproducibility)).
 3. Run the whole pipeline: `source("run_all.R")`.
 4. Run the tests: `source("tests/testthat.R")` (or `Rscript tests/testthat.R`).
 
 Outputs: `outputs/qc_report.html`, `outputs/qc_logs/`, `outputs/annotated/` and `data/processed/consolidated/`.
 
-For exact package versions, run `renv::init()` once and commit `renv.lock`; others restore it with `renv::restore()`.
+## Reproducibility
+
+The package environment is managed with [`renv`](https://rstudio.github.io/renv/), so the pipeline runs with the same package versions on every machine.
+
+- `renv.lock` records the R version and the exact version and source of every package used.
+- `renv/` and `.Rprofile` activate a project-local library when the project opens, so the pipeline does not depend on, or change, your global R packages.
+- `renv::restore()` installs the versions in `renv.lock`. The GitHub Actions workflow does the same with `r-lib/actions/setup-renv`, so CI tests run against the same versions.
+
+If you add or update a package, run `renv::snapshot()` and commit the new `renv.lock`. `renv::status()` shows whether the library and the lockfile agree.
+
+`scripts/00_install_packages.R` installs the latest versions of the packages without `renv`. Use it only if `renv::restore()` is not possible, because results may then differ across package versions.
 
 ## Project structure
 
 ```
 uis-sdg4-qc-pipeline/
 ├── uis-sdg4-qc-pipeline.Rproj
+├── renv.lock                     # exact package versions (renv)
+├── renv/, .Rprofile              # renv activation
 ├── run_all.R                     # runs the steps in order
 ├── R/                            # functions, one file per step
 │   ├── utils.R                   # layout of the templates and shared helpers
